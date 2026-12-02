@@ -1,0 +1,731 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESSENCE | The Science of Perfume</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --black: #141311;
+    --gold: #c6a36a;
+    --cream: #f5f0e8;
+    --white: #ffffff;
+    --gray: #77716b;
+}
+
+body {
+    background: var(--cream);
+    color: var(--black);
+    font-family: 'Inter', sans-serif;
+}
+
+h1,h2,h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+}
+
+nav {
+    height: 85px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #141311;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    letter-spacing: 6px;
+}
+
+.navlinks {
+    display: flex;
+    gap: 30px;
+}
+
+.navlinks a {
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.navlinks a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    min-height: 700px;
+    background:
+    linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.15)),
+    url('https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=2000&q=90');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+    animation: appear 1.5s ease;
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(48px,7vw,88px);
+    line-height: 1.08;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    color: #ddd;
+    font-size: 15px;
+    line-height: 2;
+    max-width: 490px;
+    font-weight: 300;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 35px;
+    border: 1px solid var(--gold);
+    padding: 17px 35px;
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 3px;
+    transition: .3s;
+}
+
+.hero-btn:hover {
+    background: var(--gold);
+    color: black;
+}
+
+.section {
+    padding: 110px 9%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.section-heading span {
+    color: #a47b43;
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+.section-heading h2 {
+    font-size: clamp(35px,5vw,53px);
+    margin-top: 15px;
+}
+
+.line {
+    width: 55px;
+    height: 1px;
+    background: var(--gold);
+    margin: 23px auto;
+}
+
+.intro {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    font-size: 16px;
+    line-height: 2.2;
+    color: #615b54;
+}
+
+.dark-section {
+    background: var(--black);
+    color: white;
+}
+
+.dark-section .section-heading h2 {
+    color: white;
+}
+
+.dark-section .intro {
+    color: #bbb4aa;
+}
+
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+    margin-bottom: 85px;
+}
+
+.split img {
+    width: 100%;
+    height: 470px;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.split h3 {
+    font-size: 38px;
+    margin: 15px 0 20px;
+}
+
+.split p {
+    color: var(--gray);
+    line-height: 2;
+    font-size: 14px;
+}
+
+.dark-section .split p {
+    color: #bbb4aa;
+}
+
+.number {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.card {
+    background: white;
+    padding: 38px 30px;
+    transition: .4s;
+    border: 1px solid #e9e1d5;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px #00000012;
+}
+
+.card h3 {
+    font-size: 25px;
+    margin: 15px 0;
+}
+
+.card p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.card-number {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.comparison {
+    overflow-x: auto;
+    margin-top: 45px;
+}
+
+table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: #171613;
+    color: var(--gold);
+    text-align: left;
+    padding: 23px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 400;
+}
+
+td {
+    padding: 22px;
+    border-bottom: 1px solid #eee5d9;
+    font-size: 13px;
+}
+
+tr:hover td {
+    background: #f7efe4;
+}
+
+.feature {
+    min-height: 420px;
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.65)),
+    url('https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 50px;
+}
+
+.feature h2 {
+    font-size: clamp(35px,6vw,65px);
+    max-width: 850px;
+}
+
+.feature p {
+    margin-top: 20px;
+    color: #ddd;
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+.science-box {
+    background: #e9dfd0;
+    padding: 50px;
+    margin-top: 45px;
+    border-left: 3px solid var(--gold);
+}
+
+.science-box h3 {
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.science-box p {
+    color: #665b50;
+    line-height: 2;
+    font-size: 14px;
+}
+
+.conclusion {
+    background: #171613;
+    text-align: center;
+    padding: 100px 10%;
+    color: white;
+}
+
+.conclusion h2 {
+    font-size: 50px;
+    margin-bottom: 25px;
+}
+
+.conclusion p {
+    max-width: 750px;
+    margin: auto;
+    color: #c2bcb2;
+    line-height: 2.2;
+}
+
+footer {
+    background: #0d0d0c;
+    color: white;
+    padding: 55px 8%;
+    text-align: center;
+}
+
+footer h2 {
+    color: var(--gold);
+    letter-spacing: 6px;
+    font-size: 28px;
+}
+
+footer p {
+    margin-top: 15px;
+    font-size: 11px;
+    color: #888;
+    letter-spacing: 2px;
+}
+
+footer a {
+    color: var(--gold);
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:850px) {
+    .navlinks {
+        display: none;
+    }
+
+    .split {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .split img {
+        height: 330px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 75px 7%;
+    }
+
+    .hero {
+        min-height: 600px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">ESSENCE.</div>
+    <div class="navlinks">
+        <a href="#history">HISTORY</a>
+        <a href="#types">PERFUME TYPES</a>
+        <a href="#science">SCIENCE</a>
+        <a href="#duration">DURATION</a>
+        <a href="#temperature">TEMPERATURE</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">THE ART OF FRAGRANCE</div>
+        <h1>The Science<br>Behind Every<br>Drop.</h1>
+        <p>
+            Discover the fascinating relationship between chemistry,
+            fragrance, and time. Explore why perfumes smell different
+            and what makes their scent last.
+        </p>
+        <a href="#history" class="hero-btn">DISCOVER THE SCIENCE</a>
+    </div>
+</header>
+
+<section class="section" id="history">
+    <div class="section-heading">
+        <span>01 — THE BEGINNING</span>
+        <h2>The History and Science of Perfume</h2>
+        <div class="line"></div>
+    </div>
+
+    <p class="intro">
+        Perfume has been used for thousands of years to create pleasant
+        scents. Throughout history, people have used flowers, plants,
+        spices, and essential oils to create fragrances. Today, perfumes
+        are commonly made using fragrant ingredients mixed with either
+        alcohol or oil. Although both types serve the same purpose,
+        they have different properties that can affect how they smell
+        and how long their fragrance lasts.
+    </p>
+</section>
+
+<section class="section dark-section" id="types">
+    <div class="section-heading">
+        <span>02 — THE COMPOSITION</span>
+        <h2>Two Worlds of Fragrance</h2>
+        <div class="line"></div>
+    </div>
+
+    <div class="split">
+        <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1000&q=85" alt="Luxury perfume bottle">
+        <div>
+            <div class="number">01 / ALCOHOL</div>
+            <h3>Alcohol-Based Perfumes</h3>
+            <p>
+                Alcohol-based perfumes usually contain ethanol,
+                which evaporates quickly and helps release fragrance
+                molecules into the air. This can create a noticeable
+                initial scent and help distribute the fragrance.
+            </p>
+        </div>
+    </div>
+
+    <div class="split">
+        <div>
+            <div class="number">02 / OIL</div>
+            <h3>Oil-Based Perfumes</h3>
+            <p>
+                Oil-based perfumes use carrier oils that generally
+                evaporate more slowly than alcohol. They remain on
+                the skin and may release fragrance more gradually,
+                helping the scent remain detectable over time.
+            </p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1000&q=85" alt="Perfume oils">
+    </div>
+</section>
+
+<section class="section" id="science">
+    <div class="section-heading">
+        <span>03 — THE CHEMISTRY</span>
+        <h2>Understanding Evaporation</h2>
+        <div class="line"></div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-number">01</div>
+            <h3>The Process</h3>
+            <p>
+                Evaporation is the process in which a liquid changes
+                into a gas. Alcohol is volatile, meaning it evaporates
+                relatively easily at room temperature.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-number">02</div>
+            <h3>Evaporation Rates</h3>
+            <p>
+                Alcohol generally evaporates faster than many carrier
+                oils because ethanol has higher volatility.
+                Oil-based formulas often evaporate more slowly.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-number">03</div>
+            <h3>Fragrance Molecules</h3>
+            <p>
+                Different fragrance ingredients evaporate at
+                different rates. Some disappear quickly while
+                others remain noticeable for longer.
+            </p>
+        </div>
+    </div>
+
+    <div class="science-box">
+        <h3>Why Understanding Perfume Types Matters</h3>
+        <p>
+            Understanding these differences helps explain how
+            evaporation, temperature, and fragrance ingredients
+            influence perfume performance. It also explains why
+            certain perfumes smell stronger at first while others
+            release their fragrance more gradually.
+        </p>
+    </div>
+</section>
+
+<div class="feature">
+    <div>
+        <h2>Every fragrance tells a different story.</h2>
+        <p>CHEMISTRY • TIME • FRAGRANCE</p>
+    </div>
+</div>
+
+<section class="section" id="duration">
+    <div class="section-heading">
+        <span>04 — PERFORMANCE</span>
+        <h2>How Long Does Perfume Last?</h2>
+        <div class="line"></div>
+    </div>
+
+    <div class="split">
+        <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=1000&q=85" alt="Perfume collection">
+        <div>
+            <div class="number">LONG-LASTING FRAGRANCE</div>
+            <h3>Why Oil-Based Perfumes May Last Longer</h3>
+            <p>
+                Oil-based perfumes may release fragrance more
+                gradually because the oil slows the movement and
+                evaporation of some fragrance molecules. This can
+                help the scent remain detectable for longer in
+                certain conditions.
+            </p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>The Strength of Alcohol-Based Perfumes</h3>
+        <p>
+            Alcohol-based perfumes may produce a stronger initial
+            scent because alcohol evaporates quickly, helping
+            fragrance molecules spread into the surrounding air.
+            Their scent may become weaker over time as more volatile
+            ingredients evaporate.
+        </p>
+    </div>
+
+    <h3 style="font-family:'Playfair Display';font-size:32px;margin-top:60px">
+        Comparing Both Perfume Types
+    </h3>
+
+    <div class="comparison">
+        <table>
+            <tr>
+                <th>CHARACTERISTIC</th>
+                <th>ALCOHOL-BASED</th>
+                <th>OIL-BASED</th>
+            </tr>
+            <tr>
+                <td>Carrier liquid</td>
+                <td>Usually ethanol</td>
+                <td>Carrier oils</td>
+            </tr>
+            <tr>
+                <td>Evaporation</td>
+                <td>Generally faster</td>
+                <td>Generally slower</td>
+            </tr>
+            <tr>
+                <td>Initial scent</td>
+                <td>Often more noticeable</td>
+                <td>Often closer to the skin</td>
+            </tr>
+            <tr>
+                <td>Fragrance release</td>
+                <td>Often quicker</td>
+                <td>May be more gradual</td>
+            </tr>
+            <tr>
+                <td>Duration</td>
+                <td>Depends on formula</td>
+                <td>May last longer on skin</td>
+            </tr>
+        </table>
+    </div>
+</section>
+
+<section class="section dark-section" id="temperature">
+    <div class="section-heading">
+        <span>05 — ENVIRONMENT</span>
+        <h2>The Effect of Temperature</h2>
+        <div class="line"></div>
+    </div>
+
+    <div class="split">
+        <img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=1000&q=85" alt="Perfume bottle">
+        <div>
+            <div class="number">HEAT AND MOLECULES</div>
+            <h3>How Temperature Changes Evaporation</h3>
+            <p>
+                Temperature is an important factor that affects
+                perfume evaporation. When temperature increases,
+                molecules gain more energy, which generally increases
+                the rate of evaporation. This means perfume may
+                evaporate faster in a warmer environment.
+            </p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Comparing Temperature Effects on Perfumes</h3>
+        <p>
+            Both oil-based and alcohol-based perfumes can be
+            affected by temperature, but their evaporation rates
+            may differ because of the physical properties of
+            their carrier liquids.
+        </p>
+    </div>
+</section>
+
+<section class="section" id="amount">
+    <div class="section-heading">
+        <span>06 — APPLICATION</span>
+        <h2>The Amount of Perfume</h2>
+        <div class="line"></div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-number">01</div>
+            <h3>Application Amount</h3>
+            <p>
+                The amount of perfume applied can affect how long
+                its scent remains noticeable. A larger amount
+                generally places more fragrance material on the skin.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-number">02</div>
+            <h3>Alcohol Fragrance Release</h3>
+            <p>
+                Alcohol evaporates quickly, helping fragrance
+                molecules spread into the surrounding air and
+                creating a noticeable initial scent.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-number">03</div>
+            <h3>Oil Fragrance Release</h3>
+            <p>
+                Oil-based perfumes may remain on the skin and
+                release fragrance more gradually, depending
+                on their ingredients and concentration.
+            </p>
+        </div>
+    </div>
+
+    <div class="science-box">
+        <h3>Other Important Factors</h3>
+        <p>
+            The actual duration of perfume depends on its
+            ingredients, fragrance concentration, application
+            amount, skin characteristics, and environmental
+            conditions such as temperature and humidity.
+        </p>
+    </div>
+</section>
+
+<section class="conclusion">
+    <div class="eyebrow">THE FINAL DISCOVERY</div>
+    <h2>The Science Behind the Scent.</h2>
+    <p>
+        Alcohol-based and oil-based perfumes have different
+        characteristics that affect how their fragrances are
+        released. Alcohol-based perfumes usually evaporate
+        faster and create a noticeable initial scent, while
+        oil-based perfumes may release fragrance more gradually.
+        Temperature, ingredients, concentration, and application
+        amount also influence perfume duration.
+        Understanding these factors reveals the fascinating
+        science behind every fragrance.
+    </p>
+</section>
+
+<footer>
+    <h2>ESSENCE.</h2>
+    <p>THE HISTORY AND SCIENCE OF PERFUME</p>
+    <p>SCIENCE RESEARCH PROJECT • 2026</p>
+    <p style="margin-top:25px">
+        <a href="#history">EXPLORE AGAIN ↑</a>
+    </p>
+</footer>
+
+</body>
+</html>
